@@ -1,3 +1,5 @@
+# The README promises Python 3.10.
+target-version = "py310"
 # Lint configuration for the V1 Python implementation.
 #
 # The rule set is deliberately explicit so the CI gate is deterministic and does

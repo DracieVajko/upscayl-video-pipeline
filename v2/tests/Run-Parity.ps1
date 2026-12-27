@@ -183,7 +183,8 @@ function New-Fixtures {
     return @($clip, $subs, $odd)
 }
 
-Clear-Host
+# A CI runner has no console window to clear.
+if (-not [Console]::IsOutputRedirected) { Clear-Host }
 $fixtures = New-Fixtures
 foreach ($fixture in $fixtures) {
     $name = [IO.Path]::GetFileNameWithoutExtension($fixture)
