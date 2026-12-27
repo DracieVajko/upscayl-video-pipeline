@@ -85,6 +85,7 @@ class TestDiscovery(unittest.TestCase):
 
 
 class TestIcd(unittest.TestCase):
+    @unittest.skipUnless(__import__("os").name == "nt", "the driver store exists only on Windows")
     @patch("upscayl_video.upscayl._find_nvidia_icd_windows", return_value=Path("C:/nv-vk64.json"))
     def test_auto_returns_nvidia_icd(self, _find):
         self.assertEqual(find_nvidia_icd(), Path("C:/nv-vk64.json"))
